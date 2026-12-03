@@ -1,0 +1,6 @@
+{
+  "name": "A Little Birthday Surprise for Yasmin 🎀",
+  "description": "A quiet, anonymous birthday surprise made especially for Yasmin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

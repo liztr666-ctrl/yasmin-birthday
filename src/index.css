@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #fdf8fa;
+    --bg-surface: #ffffff;
+    --bg-petal: #faf1f5;
+    --bg-mauve-mist: #f4eef7;
+    --text-ink: #2c202a;
+    --text-muted: #6c5766;
+    --border-hairline: #ecdbe4;
+    --accent-rose: #b85679;
+    --accent-rose-hover: #a14567;
+    --accent-mauve: #8c6a92;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    font-family: "Plus Jakarta Sans", "Tajawal", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 14% 18%, rgba(244, 219, 231, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 86% 22%, rgba(232, 221, 244, 0.52) 0%, transparent 48%),
+      radial-gradient(circle at 50% 88%, rgba(250, 229, 237, 0.65) 0%, transparent 55%),
+      var(--bg-canvas);
+  }
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-arabic-serif {
+  font-family: "Amiri", "Tajawal", Georgia, serif;
+}
+
+.font-arabic-sans {
+  font-family: "Tajawal", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* Gentle tactile stationery shadow */
+.paper-elevation {
+  box-shadow:
+    0 18px 45px -20px rgba(94, 52, 74, 0.14),
+    0 4px 14px -4px rgba(94, 52, 74, 0.06),
+    inset 0 0 0 1px rgba(236, 219, 228, 0.85);
+}
+
+/* Perspective helper for 3D envelope flap */
+.envelope-perspective {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
