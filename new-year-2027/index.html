@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171421">
+<title>Yasmina — A New Year</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#171421;--panel:#211d2d;--rose:#e9b9c9;--lilac:#c7b8e8;--cream:#f4e9e3;--muted:#bcb3c7;--line:#ffffff18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'Cairo',sans-serif;background:radial-gradient(ellipse at 50% -20%,#51405b 0,transparent 48%),linear-gradient(150deg,#171421,#211a2a 60%,#171421);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#fff 0.7px,transparent .8px);background-size:34px 34px}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 9px #fff;animation:blink 3s infinite alternate}
+@keyframes blink{to{opacity:.15;transform:scale(.5)}}
+main{width:min(820px,91%);margin:auto;position:relative;z-index:1}
+header{text-align:center;padding:76px 10px 45px}
+.kicker{font-size:10px;letter-spacing:4px;color:var(--rose);font-weight:700}
+h1{font:600 clamp(48px,10vw,88px)/1.1 'Playfair Display',serif;letter-spacing:2px;margin:19px 0 8px;color:#f2d9df}
+.arabic-name{font-size:clamp(23px,5vw,34px);font-weight:600;color:var(--lilac);margin:0}
+.intro{font-size:14px;color:var(--muted);margin:14px auto 0;max-width:480px;line-height:2}
+.rule{width:58px;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent);margin:25px auto}
+.countdown{display:flex;justify-content:center;gap:10px;direction:ltr;margin:27px 0 8px}
+.time{min-width:68px;padding:10px 7px;border:1px solid var(--line);background:#ffffff08;border-radius:12px}
+.time strong{display:block;font:600 25px 'Playfair Display',serif;color:var(--rose)}
+.time span{font-size:9px;color:var(--muted);letter-spacing:1px}
+.until{font-size:10px;letter-spacing:2px;color:#a99caf}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#ffffff0b,#ffffff04);border-radius:19px;padding:clamp(22px,5vw,35px);margin:17px 0;box-shadow:0 18px 55px #09071130}
+.panel-head{font-size:9px;letter-spacing:3px;color:var(--rose);font-weight:700}
+h2{font-size:clamp(21px,4vw,28px);font-weight:600;margin:9px 0;color:#f1e5e9}
+p{line-height:2}.muted{color:var(--muted);font-size:13px}
+.center{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.card{padding:19px 10px;border:1px solid var(--line);border-radius:14px;background:#ffffff06}
+.card .symbol{font-size:22px;color:var(--rose)}
+.card h3{font-size:13px;margin:8px 0 3px;font-weight:600}
+.card p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}
+button{font-family:'Cairo',sans-serif;font-weight:600;font-size:13px;padding:11px 22px;border-radius:999px;border:1px solid #e9b9c980;background:linear-gradient(110deg,#e9b9c9,#d9c4df);color:#28202d;cursor:pointer;transition:.25s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #e9b9c933}
+button.secondary{background:#ffffff08;color:#f1e5e9;border:1px solid var(--line);box-shadow:none}
+.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+#intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#55445e,#171421 68%);transition:opacity .8s,visibility .8s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-box{max-width:520px}
+.monogram{width:78px;height:78px;margin:0 auto 25px;border:1px solid #e9b9c988;border-radius:50%;display:grid;place-items:center;color:var(--rose);font:500 30px 'Playfair Display',serif;box-shadow:0 0 45px #e9b9c91c}
+.intro-box h2{font:600 clamp(30px,7vw,48px) 'Playfair Display',serif;letter-spacing:1px}
+.intro-box p{color:var(--muted);font-size:13px}
+.options{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:20px 0}
+#quizResult,#wishResult{min-height:26px;color:var(--rose);font-size:13px;margin-top:15px}
+.message{display:none;margin:20px auto 0;max-width:570px;padding:22px;border:1px solid #e9b9c94a;background:#e9b9c90b;border-radius:14px;line-height:2.2;color:#eee1e8;font-size:14px}
+footer{text-align:center;padding:38px 10px 55px;color:#94899d;font:11px 'Playfair Display',serif;letter-spacing:1px}
+.confetti{position:fixed;top:-20px;z-index:10;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+@media(max-width:520px){header{padding-top:56px}.cards{grid-template-columns:1fr}.card{display:flex;align-items:center;text-align:right;gap:13px;padding:13px 16px}.card .symbol{width:28px}.card h3{margin:0}.card p{margin-right:auto}.time{min-width:61px}.time strong{font-size:22px}}
+#showCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;opacity:0;transition:opacity .5s}
+#showCanvas.active{opacity:1}
+.finale-overlay{position:fixed;inset:0;z-index:19;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle at center,#e9b9c922,transparent 55%)}
+.finale-overlay.active{opacity:1}
+.finale-title{font:600 clamp(34px,8vw,76px) 'Playfair Display',serif;letter-spacing:2px;text-align:center;color:#fff4f6;text-shadow:0 0 18px #f3b9d8,0 0 55px #c9a9ff;animation:titlePop 1s cubic-bezier(.2,.8,.2,1) both}
+.finale-title small{display:block;font:600 15px 'Cairo',sans-serif;letter-spacing:4px;color:#f3d8e5;margin-top:14px}
+@keyframes titlePop{from{opacity:0;transform:translateY(25px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<canvas id="showCanvas"></canvas><div class="finale-overlay" id="finaleOverlay"><div class="finale-title">HAPPY NEW YEAR<small>YASMINA · 2027</small></div></div>
+<div id="intro"><div class="intro-box">
+ <div class="monogram">Y.</div><div class="kicker">A NEW YEAR SURPRISE</div>
+ <h2>Something for Yasmina</h2>
+ <p>لحظة صغيرة قبل بداية سنة جديدة… مجهزة مخصوص عشانك.</p>
+ <div class="rule"></div><button onclick="openGift()">اكتشفي المفاجأة</button>
+</div></div>
+<main>
+<header>
+ <div class="kicker">THE BEGINNING OF SOMETHING NEW</div>
+ <h1>YASMINA</h1><p class="arabic-name">سنة حلوة تليق بيكي</p>
+ <p class="intro">صفحة صغيرة مليانة أمنيات لطيفة، وضحك، وحاجات حلوة مستنياكي في السنة الجديدة.</p>
+ <div class="rule"></div>
+ <div class="countdown">
+  <div class="time"><strong id="days">--</strong><span>DAYS</span></div>
+  <div class="time"><strong id="hours">--</strong><span>HOURS</span></div>
+  <div class="time"><strong id="mins">--</strong><span>MINUTES</span></div>
+  <div class="time"><strong id="secs">--</strong><span>SECONDS</span></div>
+ </div><div class="until">COUNTING DOWN TO 2027</div>
+</header>
+<section class="panel center">
+ <div class="panel-head">01 / A FRESH START</div><h2>صفحة جديدة… واحتمالات كتير</h2>
+ <p class="muted">مش مطلوب منك غير إنك تدي لنفسك فرصة تعيشي أيام حلوة، تجربي حاجات جديدة، وتفرحي بكل خطوة صغيرة.</p>
+ <div class="cards">
+  <div class="card"><div class="symbol">✧</div><div><h3>لحظات حلوة</h3><p>تفاصيل صغيرة تفضل في الذاكرة.</p></div></div>
+  <div class="card"><div class="symbol">✧</div><div><h3>ضحك أكتر</h3><p>مواقف عشوائية وحكايات كتير.</p></div></div>
+  <div class="card"><div class="symbol">↗</div><div><h3>نجاحات جديدة</h3><p>كل خطوة تقربك من اللي بتحلمي بيه.</p></div></div>
+ </div>
+</section>
+<section class="panel center">
+ <div class="panel-head">02 / A NOTE FOR YOU</div><h2>رسالة بسيطة ليكي</h2>
+ <p class="muted">في رسالة مستنياكي…</p>
+ <button onclick="showMessage()">افتحي الرسالة</button>
+ <div class="message" id="message">كل سنة وإنتِ طيبة يا ياسمينا. أتمنى السنة الجديدة تكون مليانة أيام حلوة ونجاح وضحك ومواقف لطيفة. يا رب تحققي كل اللي نفسك فيه وتكون سنة خفيفة ولطيفة عليكي، وتعملي فيها ذكريات حلوة كتير. سنة سعيدة عليكي!</div>
+</section>
+<section class="panel center">
+ <div class="panel-head">03 / A WISH FOR 2027</div><h2>أمنيتك للسنة الجديدة</h2>
+ <p class="muted">اضغطي وخدي أمنية عشوائية من صندوق الحظ.</p>
+ <button onclick="wish()">اسحبي أمنيتك</button><div id="wishResult"></div>
+</section>
+<section class="panel center">
+ <div class="panel-head">04 / THE GRAND FINALE</div><h2>لحظة تستاهل الاحتفال</h2>
+ <p class="muted">اضغطي وخلّي الليلة تتحوّل لعرض ألوان ونور مخصوص ليكي.</p>
+ <button onclick="grandFinale()">ابدئي الاحتفال ✨</button>
+ <p class="muted" id="finaleCaption" style="margin-top:18px;min-height:24px"></p>
+</section>
+<section class="panel center">
+ <div class="panel-head">05 / A SMALL REALITY CHECK</div>
+ <h2>رسالة مهمة بعد الاحتفال 😂</h2>
+ <p class="muted">عشان مننساش إن الحياة مش كلها ألعاب نارية.</p>
+ <div class="message" style="display:block">
+  كل سنة وإنتِ طيبة يا ياسمينا 😂<br>
+  يارب السنة الجديدة تكون كلها فرحة ونجاح وتحققي فيها كل اللي نفسك فيه<br>
+  بس استني كده يا بنتي إحنا فرحانين بالسنة الجديدة وناسيين إن ورانا فاينل يوم 9 يناير 😂<br>
+  يعني افرحي وانبسطي دلوقتي عشان غالبا هنبدأ نراجع ونعيط قريب<br>
+  ربنا يسترها معانا ونعدي الامتحانات دي على خير ونخرج منها بعقولنا 😂
+ </div>
+</section>
+<footer>MADE WITH CARE · FOR YASMINA · 2027</footer>
+</main>
+<script>
+const starLayer=document.getElementById('stars');
+for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';starLayer.appendChild(s)}
+function openGift(){document.getElementById('intro').classList.add('hide');celebrate(22)}
+const target=new Date('2027-01-01T00:00:00+02:00').getTime();
+function tick(){let d=Math.max(0,target-Date.now());document.getElementById('days').textContent=Math.floor(d/86400000);document.getElementById('hours').textContent=Math.floor(d%86400000/3600000);document.getElementById('mins').textContent=Math.floor(d%3600000/60000);document.getElementById('secs').textContent=Math.floor(d%60000/1000)}
+tick();setInterval(tick,1000);
+function showMessage(){document.getElementById('message').style.display='block'}
+const wishes=['فرصة جديدة تفتحلك باب حلو.','نجاح يخلّيكي فخورة بنفسك.','رحلة لمكان نفسك تزوريه.','أيام هادية وراحة بال.','مفاجأة حلوة تيجي في وقتها.','حلم قديم يبدأ يتحقق.','ضحك كتير وذكريات أجمل.'];
+function wish(){document.getElementById('wishResult').textContent=wishes[Math.floor(Math.random()*wishes.length)]}
+
+function celebrate(n=90){const marks=['✦','✧','✧','·'];for(let i=0;i<n;i++){let e=document.createElement('span');e.className='confetti';e.textContent=marks[Math.floor(Math.random()*marks.length)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(2+Math.random()*3)+'s';e.style.fontSize=(12+Math.random()*18)+'px';e.style.color=['#e9b9c9','#c7b8e8','#f4e9e3'][Math.floor(Math.random()*3)];document.body.appendChild(e);setTimeout(()=>e.remove(),5200)}}
+let showRAF=null;
+function grandFinale(){
+ const canvas=document.getElementById('showCanvas'),ctx=canvas.getContext('2d'),overlay=document.getElementById('finaleOverlay');
+ const caption=document.getElementById('finaleCaption');
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ canvas.classList.add('active');overlay.classList.add('active');
+ caption.textContent='كل سنة وإنتِ طيبة يا ياسمينا!';
+ const palette=['#f7c9d8','#d8c8ff','#ffe7b8','#ffffff','#e8a9c5','#b9d8ee'];
+ let particles=[],rockets=[],start=performance.now(),lastLaunch=0,frame=0;
+ function burst(x,y,color){
+  const count=90+Math.floor(Math.random()*55);
+  for(let i=0;i<count;i++){let a=Math.PI*2*i/count+Math.random()*.08, speed=1.1+Math.random()*4.3;
+   particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:65+Math.random()*35,max:100,size:1+Math.random()*2.2,color,tw:Math.random()*6});
+  }
+ }
+ function launch(){
+  let x=innerWidth*(.12+Math.random()*.76), y=innerHeight*(.12+Math.random()*.43);
+  burst(x,y,palette[Math.floor(Math.random()*palette.length)]);
+ }
+ function draw(now){
+  frame++;ctx.clearRect(0,0,innerWidth,innerHeight);
+  ctx.fillStyle='rgba(23,20,33,.13)';ctx.fillRect(0,0,innerWidth,innerHeight);
+  if(now-lastLaunch>440 && now-start<6500){launch();lastLaunch=now}
+  for(let i=particles.length-1;i>=0;i--){
+   let p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.026;p.vx*=.992;p.vy*=.992;p.life--;
+   let alpha=Math.max(0,p.life/p.max);
+   ctx.globalAlpha=alpha;ctx.fillStyle=p.color;ctx.shadowBlur=12;ctx.shadowColor=p.color;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+   if(p.life<=0)particles.splice(i,1);
+  }
+  if(frame%3===0){let x=Math.random()*innerWidth,y=Math.random()*innerHeight*.55;ctx.globalAlpha=.55;ctx.fillStyle='#fff0dc';ctx.fillRect(x,y,1.5,1.5)}
+  ctx.globalAlpha=1;ctx.shadowBlur=0;
+  if(now-start<8500 || particles.length){showRAF=requestAnimationFrame(draw)}
+  else{canvas.classList.remove('active');overlay.classList.remove('active');ctx.clearRect(0,0,innerWidth,innerHeight);caption.textContent='بداية سنة جديدة مليانة نور وفرح ليكي.'}
+ }
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ if(showRAF)cancelAnimationFrame(showRAF);
+ showRAF=requestAnimationFrame(draw);
+}
+</script>
+</body></html>
